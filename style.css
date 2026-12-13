@@ -1,0 +1,6 @@
+.diag a{transform:translate(-50%,-50%) rotate(var(--angle,-58deg)) translateY(-30px);border-radius:30px}
+
+body{background:linear-gradient(180deg,#1e2a1c,#30452b 40%,#1e2a1c 70%,#34492f)}
+.sombre,.degrade{background:none}
+
+.barre{top:10px;width:fit-content;max-width:calc(100% - 24px);margin:-26px auto 0;padding:8px 24px;border-radius:30px;background:#121a10d9}
