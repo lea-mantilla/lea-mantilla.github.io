@@ -6,37 +6,50 @@
 <title>Léa Mantilla | Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&family=Figtree:wght@400;600&family=Rubik+Glitch&display=swap">
 <style>
-:root{--clair:#6a9a66;--fonce:#1e2a1c;--neon:#a4ff6b}
+:root{--clair:#6a9a66;--fonce:#1e2a1c;--bande:#273722;--neon:#a4ff6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{color:#fff;font:1.05rem/1.55 Figtree,sans-serif;background:var(--fonce)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(130deg,var(--clair),#4a6b45 18%,var(--fonce) 68%)}
+body{background:var(--fonce);color:#fff;font:1.05rem/1.55 Figtree,sans-serif}
 a{color:inherit}
-h1{font:400 clamp(2.6rem,5.5vw,5rem)/1.1 Delius,cursive}
-h2{font:400 clamp(2rem,3.5vw,3rem)/1.2 "Rubik Glitch",sans-serif;color:var(--neon)}
-h3{font:400 1.2rem Delius,cursive}
-p{max-width:40ch}
-.coin{position:fixed;inset:0;pointer-events:none;clip-path:polygon(100% 0,100% 100%,57% 100%);background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000) 0 0/90px 110px,linear-gradient(130deg,#2c3d29 35%,var(--clair) 92%)}
-nav a{position:fixed;z-index:2;top:var(--y);left:calc(100% - 43% * var(--p));text-decoration:none;font-size:clamp(1rem,1.5vw,1.4rem);white-space:nowrap;padding:4px 12px;border-radius:12px 12px 0 0;transform:translate(-50%,-50%) rotate(var(--angle,-58deg)) translateY(-18px);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .2s,box-shadow .2s}
+h1{font:400 clamp(2.8rem,6vw,5.2rem)/1.1 Delius,cursive}
+h2{font:400 clamp(2rem,4.5vw,3.2rem)/1.2 "Rubik Glitch",sans-serif;color:var(--neon);margin-bottom:28px}
+h3{font:400 1.3rem Delius,cursive}
+#accueil{position:relative;height:100vh;min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-left:5vw;background:linear-gradient(130deg,var(--clair),#4a6b45 18%,var(--fonce) 68%)}
+.coin{position:absolute;inset:0;clip-path:polygon(100% 0,100% 100%,57% 100%);background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000) 0 0/90px 110px,linear-gradient(130deg,#2c3d29 35%,var(--clair) 92%)}
+h1,.intro{position:relative}
+.intro{max-width:30ch}
+nav a{position:absolute;z-index:2;top:var(--y);left:calc(100% - 43% * var(--p));text-decoration:none;font-size:clamp(1rem,1.5vw,1.4rem);white-space:nowrap;padding:4px 12px;border-radius:12px 12px 0 0;transform:translate(-50%,-50%) rotate(var(--angle,-58deg)) translateY(-18px);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .2s,box-shadow .2s}
 nav a[aria-current]{background:var(--clair);transform:translate(-50%,-50%) rotate(var(--angle,-58deg)) translateY(-23px)}
 nav a:hover,nav a:focus-visible{background:var(--clair);box-shadow:0 8px 18px #0007;transform:translate(-50%,-50%) rotate(var(--angle,-58deg)) translateY(-34px) scale(1.18)}
-main{width:56%;padding:0 2vw 0 5vw}
-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:60px 0}
+section{padding:90px 6vw}
+.sombre{background:var(--bande)}
+.degrade{background:linear-gradient(130deg,#4a6b45,var(--fonce) 60%)}
 .filtres,.liens{display:flex;flex-wrap:wrap;gap:10px}
+.filtres{margin-bottom:30px}
 .filtres button{font:inherit;color:#fff;background:none;border:1px solid var(--clair);border-radius:30px;padding:5px 16px;cursor:pointer}
 .filtres button[aria-pressed=true]{background:var(--neon);color:#10180f}
-.projets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;max-width:560px}
-.projets article{rotate:-1.5deg}
+.projets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px}
+.projets article{rotate:-1.5deg;transition:rotate .2s}
 .projets article:nth-child(even){rotate:2deg}
-.affiche{aspect-ratio:3/4;background:radial-gradient(circle at 50% 40%,var(--neon),#2c3d29 35%,#080d07 75%) center/cover;border:5px solid #e8eee4;margin-bottom:8px}
+.projets article:hover{rotate:0deg}
+.affiche{aspect-ratio:3/4;background:radial-gradient(circle at 50% 40%,var(--neon),#2c3d29 35%,#080d07 75%) center/cover;border:6px solid #e8eee4;margin-bottom:10px}
+.texte{max-width:52ch}
+.liens{margin-top:22px}
 .liens a{background:var(--clair);color:#10180f;font-weight:600;text-decoration:none;padding:10px 22px;border-radius:30px}
+footer{text-align:center;padding:24px;color:var(--neon)}
 #chargement{position:fixed;inset:0;z-index:5;background:#000;transition:opacity .6s,visibility .6s}
 #chargement canvas{display:block}
 #pourcent{position:absolute;inset:0;display:grid;place-content:center;font:3.5rem Delius,cursive;color:#d8ffc4;text-shadow:0 0 14px #000,0 0 24px var(--neon)}
 #chargement.fini{opacity:0;visibility:hidden}
+@media (min-width:761px){
+ section{padding-right:200px}
+ body.bas nav a{position:fixed;left:auto;right:0;top:calc(30% + var(--i) * 50px);transform:none;background:#4a6b45;border-radius:14px 0 0 14px;padding:6px 18px}
+ body.bas nav a[aria-current]{background:var(--clair);transform:translateX(0);padding-right:32px}
+ body.bas nav a:hover{background:var(--clair);transform:translateX(-10px) scale(1.12)}
+}
 @media (max-width:760px){
  .coin{display:none}
- main{width:100%;padding:0 24px 70px}
+ body{padding-bottom:60px}
  nav{position:fixed;bottom:0;left:0;right:0;z-index:2;display:flex;justify-content:space-around;background:#4a6b45;padding:10px 4px}
  nav a,nav a[aria-current],nav a:hover{position:static;transform:none;font-size:.85rem;padding:5px 8px;border-radius:10px}
  nav a:hover{transform:translateY(-6px)}
@@ -45,20 +58,20 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 </head>
 <body>
 <div id="chargement" aria-hidden="true"><canvas></canvas><div id="pourcent">0 %</div></div>
-<div class="coin"></div>
 <nav>
-  <a href="#accueil" style="--p:.89;--y:89%">Accueil</a>
-  <a href="#projets" style="--p:.68;--y:68%">Mes projets</a>
-  <a href="#cv" style="--p:.51;--y:51%">CV</a>
-  <a href="#apropos" style="--p:.37;--y:37%">À propos</a>
-  <a href="#contact" style="--p:.19;--y:19%">Contact</a>
+  <a href="#accueil" style="--p:.89;--y:89vh;--i:0">Accueil</a>
+  <a href="#projets" style="--p:.68;--y:68vh;--i:1">Mes projets</a>
+  <a href="#cv" style="--p:.51;--y:51vh;--i:2">CV</a>
+  <a href="#apropos" style="--p:.37;--y:37vh;--i:3">À propos</a>
+  <a href="#contact" style="--p:.19;--y:19vh;--i:4">Contact</a>
 </nav>
-<main>
-<section id="accueil">
+<header id="accueil">
+  <div class="coin"></div>
   <h1>Léa MANTILLA</h1>
-  <p>Étudiante en MMI, je me passionne pour le design graphique, la modélisation 3D et la musique.</p>
-</section>
-<section id="projets">
+  <p class="intro">Étudiante en MMI, je me passionne pour le design graphique, la modélisation 3D et la musique.</p>
+</header>
+<main>
+<section id="projets" class="sombre">
   <h2>Mes projets</h2>
   <div class="filtres">
     <button data-f="tout" aria-pressed="true">Tout</button>
@@ -67,22 +80,22 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
     <button data-f="musique" aria-pressed="false">Musique</button>
   </div>
   <div class="projets">
-    <article data-c="graphisme"><div class="affiche"></div><h3>Affiche de concert</h3></article>
-    <article data-c="graphisme"><div class="affiche"></div><h3>Pochette d’album</h3></article>
-    <article data-c="3d"><div class="affiche"></div><h3>Scène 3D</h3></article>
-    <article data-c="musique"><div class="affiche"></div><h3>Composition</h3></article>
+    <article data-c="graphisme"><div class="affiche"></div><h3>Affiche de concert</h3><p>Graphisme</p></article>
+    <article data-c="graphisme"><div class="affiche"></div><h3>Pochette d’album</h3><p>Graphisme</p></article>
+    <article data-c="3d"><div class="affiche"></div><h3>Scène 3D</h3><p>Modélisation</p></article>
+    <article data-c="musique"><div class="affiche"></div><h3>Composition</h3><p>Musique</p></article>
   </div>
 </section>
-<section id="cv">
+<section id="cv" class="degrade">
   <h2>CV</h2>
-  <p>Formation : BUT MMI (ville et années à compléter)<br>Expériences : à compléter<br>Logiciels : à compléter</p>
+  <p class="texte">Formation : BUT MMI (ville et années à compléter)<br>Expériences : à compléter<br>Logiciels : à compléter</p>
   <div class="liens"><a href="cv.pdf" download>Télécharger mon CV</a></div>
 </section>
-<section id="apropos">
+<section id="apropos" class="sombre">
   <h2>À propos</h2>
-  <p>Salut ! Moi c’est Léa. Raconte ici ce que tu aimes et ce que tu recherches.</p>
+  <p class="texte">Salut ! Moi c’est Léa. Raconte ici ce que tu aimes et ce que tu recherches.</p>
 </section>
-<section id="contact">
+<section id="contact" class="degrade">
   <h2>Contact</h2>
   <div class="liens">
     <a href="mailto:ton.adresse@exemple.fr">M’écrire</a>
@@ -91,13 +104,15 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
   </div>
 </section>
 </main>
+<footer>.｡.:*☆ Léa Mantilla ☆*:.｡.</footer>
 <script>
 const liens = document.querySelectorAll('nav a');
-const sections = [...document.querySelectorAll('section')];
+const parties = [...document.querySelectorAll('#accueil, section')];
 function suivre(){
   let id = 'accueil';
-  sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight / 2) id = s.id; });
+  parties.forEach(s => { if (s.getBoundingClientRect().top < innerHeight / 2) id = s.id; });
   liens.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));
+  document.body.classList.toggle('bas', scrollY > innerHeight * .5);
 }
 function incliner(){
   document.documentElement.style.setProperty('--angle', -Math.atan2(innerHeight, innerWidth * .43) * 180 / Math.PI + 'deg');
@@ -112,7 +127,6 @@ boutons.forEach(b => b.onclick = () => {
   document.querySelectorAll('.projets article').forEach(a => a.hidden = b.dataset.f !== 'tout' && a.dataset.c !== b.dataset.f);
 });
 
-// chargement façon Matrix
 const ecran = document.getElementById('chargement');
 const toile = ecran.querySelector('canvas');
 const ctx = toile.getContext('2d');
