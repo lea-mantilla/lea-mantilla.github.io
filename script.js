@@ -1,4 +1,3 @@
-<script>
 const liens = document.querySelectorAll('nav a');
 const parties = [...document.querySelectorAll('#accueil, section')];
 function suivre(){
@@ -39,4 +38,3 @@ const pluie = setInterval(() => {
   document.getElementById('pourcent').textContent = n + ' %';
   if (n === 100) { ecran.classList.add('fini'); clearInterval(pluie); }
 }, 50);
-</script>
